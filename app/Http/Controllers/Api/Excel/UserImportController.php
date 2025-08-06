@@ -21,8 +21,11 @@ class UserImportController extends Controller
             'file' => 'required|mimes:xlsx,xls'
         ]);
 
-        Excel::import(new UsersImport, $request->file('file'));
 
-        return redirect()->back()->with('success', 'Users imported successfully.');
+
+        $ts =  Excel::import(new UsersImport, $request->file('file'));
+        return response()->json(['ok' => "sdf", "dsgsd"=>$request->hasFile('file')]);
+
+        // return redirect()->back()->with('success', 'Users imported successfully.');
     }
 }

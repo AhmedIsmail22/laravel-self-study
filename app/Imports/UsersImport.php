@@ -19,12 +19,13 @@ class UsersImport implements ToCollection, WithHeadingRow
             $validator = Validator::make($data, [
                 'name' => 'required|string|max:255',
                 'email' => 'required|email|unique:users,email',
-                'phone' => 'required|string|unique:users,phone',
-                'role' => 'required|in:admin,user,manager',
+                // 'phone' => 'required|string|unique:users,phone',
+                // 'role' => 'required|in:admin,user,manager',
                 'password' => 'required|string|min:6',
             ]);
 
             if ($validator->fails()) {
+                info($validator->errors());
                 // ممكن تخزنهم في جلسة أو ملف أو تعرضهم بعدين
                 continue; // تجاهل الصف غير الصالح
             }
@@ -32,8 +33,8 @@ class UsersImport implements ToCollection, WithHeadingRow
             User::create([
                 'name' => $data['name'],
                 'email' => $data['email'],
-                'phone' => $data['phone'],
-                'role' => $data['role'],
+                // 'phone' => $data['phone'],
+                // 'role' => $data['role'],
                 'password' => Hash::make($data['password']),
             ]);
         }

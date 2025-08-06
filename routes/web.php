@@ -1,18 +1,24 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\UserImportController;
-use App\Http\Controllers\UserExportController;
-use App\Http\Controllers\UserTemplateExportController;
 
-Route::get('/', function () {
-    return view('welcome');
+//Excel
+use App\Http\Controllers\Api\Excel\{
+    UserImportController,
+    UserExportController,
+    UserTemplateExportController
+};
+
+Route::middleware(['tenants'])->group(function(){
+    Route::get('/', function () {
+        return view('welcome');
+    });
+
 });
 
 
 
-Route::get('/import-users', [UserImportController::class, 'showImportForm']);
+//Excel
 Route::post('/import-users', [UserImportController::class, 'import']);
-// Route::get('/export-users', [UserExportController::class, 'showExportForm']);
-Route::get('/export-users', [UserExportController::class, 'export']);
-Route::get('/download-user-template', [UserTemplateExportController::class, 'export']);
+Route::post('/export-users', [UserExportController::class, 'export']);
+Route::post('/download-user-template', [UserTemplateExportController::class, 'export']);
